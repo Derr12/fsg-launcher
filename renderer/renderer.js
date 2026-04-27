@@ -201,7 +201,6 @@ async function loadSettings(){
     const o = res.settings.armaOptions || {};
     const set = (id,val)=>{ const e=document.getElementById(id); if(e) e.checked=!!val; };
     set("optNoSplash", o.noSplash);
-    set("optSkipIntro", o.skipIntro);
     set("optWindow", o.window);
     set("optNoPause", (o.noPause ?? true));
     set("optEnableHT", o.enableHT);
@@ -903,7 +902,6 @@ setInterval(refreshLastUpdate, 5 * 60 * 1000);
 function readArmaOptionsFromUI(){
   return {
     noSplash: !!document.getElementById("optNoSplash")?.checked,
-    skipIntro: !!document.getElementById("optSkipIntro")?.checked,
     window: !!document.getElementById("optWindow")?.checked,
     enableHT: !!document.getElementById("optEnableHT")?.checked,
     hugePages: !!document.getElementById("optHugePages")?.checked,
@@ -948,7 +946,7 @@ const btnArma = document.getElementById("btnArmaStartSettings");
 if (btnArma) btnArma.addEventListener("click", ()=> startArma("@FiresideGaming_Test"));
 
 
-["optNoSplash","optSkipIntro","optWindow","optEnableHT","optHugePages","optNoPause","optNoPauseAudio","optShowScriptErrors","optBeservice","optAutoConnect","optExtraParams"]
+["optNoSplash","optWindow","optEnableHT","optHugePages","optNoPause","optNoPauseAudio","optShowScriptErrors","optBeservice","optAutoConnect","optExtraParams"]
   .map(id=>document.getElementById(id))
   .filter(Boolean)
   .forEach(el=>{
